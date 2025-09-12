@@ -1,0 +1,23 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://db:5432/libreria
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    # Ensure this block is correctly indented
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    # This line is the fix. It must be at the same level as 'hibernate' and 'show-sql'.
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+
+server:
+  port: 8080
+
+# Your docker-compose configuration might need adjustment as well.
+# The indentation for 'compose' seemed off in your original file.
+# It should be under the 'spring' -> 'docker' hierarchy.
+#  docker:
+#    compose:
+#      file: src/main/resources/docker/docker-compose.ymla:
